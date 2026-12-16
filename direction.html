@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="description" content="中山大學應用數學系碩士班乙組 106–115 學年微積分、線性代數考古題考點整理">
+  <title>準備方向｜中山應數乙組考點站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.review-feedback { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.quiz-help { margin-bottom: .75rem; }
+.quiz-help ul { margin: .65rem 0 .35rem; padding-left: 1.25rem; }
+.quiz-help p { margin: 0; }
+#skipped-overview { margin-top: 1rem; }
+.skipped-content { padding: .55rem 1rem; }
+.skipped-questions { list-style: none; margin: 0; padding: 0; }
+.skipped-questions li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
+/* 本站專用：年份格、題目清單、考點卡分頁 */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .8rem; margin: 0 0 2rem; }
+.stat { background: var(--card); border: 1px solid var(--card-border); border-radius: 8px; padding: .9rem 1rem; }
+.stat strong { display: block; font: 900 clamp(1.7rem, 4vw, 2.4rem)/1.1 var(--serif); color: var(--accent2); }
+.stat span { color: var(--muted); font-size: .88rem; }
+.year-grid td { min-width: 2.3rem; }
+.year-grid .unit-row th { background: var(--paper) !important; color: var(--accent2); font-size: .86rem; padding-top: .7rem; }
+.year-grid a.heat { text-decoration: none; color: inherit; }
+.qlist { list-style: none; margin: 0; padding: 0; }
+.qlist li { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: .2rem .8rem; padding: .45rem 0; border-bottom: 1px dashed var(--card-border); }
+.qlist li:last-child { border-bottom: 0; }
+.qlist .qref { font: 600 .86rem/1.6 var(--mono); color: var(--accent2); white-space: nowrap; }
+.qlist .qpts { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.tier-badge { display: inline-block; font-size: .74rem; font-weight: 700; padding: .05rem .45rem; border-radius: 99px; border: 1px solid currentColor; margin-left: .4rem; vertical-align: .1em; }
+.tier-badge.must { color: var(--accent); }
+.tier-badge.common { color: var(--accent2); }
+.tier-badge.rare { color: var(--muted); }
+.topic-desc { margin: .2rem 0 .8rem; color: var(--muted); }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .8rem; }
+.topic-tabs .btn[aria-selected="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.year-dots { display: inline-flex; gap: 2px; vertical-align: middle; margin-left: .5rem; }
+.year-dots i { width: .55rem; height: .55rem; border-radius: 2px; background: var(--card-border); }
+.year-dots i.on { background: var(--accent2); }
+@media (max-width: 40rem) { .qlist li { grid-template-columns: 1fr auto; } .qlist .qsum { grid-column: 1 / -1; } }
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      startup: {typeset: true}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-direction">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">中山應數乙組考點站</a>
+      <span class="small muted">微積分 · 線性代數 · 106–115</span>
+    </div>
+  </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">總覽</a><a href="calc.html">微積分</a><a href="la.html">線性代數</a><a href="direction.html" aria-current="page">準備方向</a><a href="sources.html">來源與方法</a></nav>
+  </div>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>準備方向</h1>
+      <p>考前兩個月怎麼排。</p>
+    </header>
+
+<div class="markdown"><h2>總覽</h2>
+<p>兩科每份卷都是 100 分，但題型差很多：</p>
+<ul>
+<li><p><strong>微積分</strong>：每年 6–10 大題（平均 7.7）。計算題占配分 86.3%，證明只占 9.1%，10 年中 4 年完全沒有證明題。</p></li>
+<li><p><strong>線性代數</strong>：每年 5–7 大題（平均 6.0），每年都有證明題，證明占配分 38.1%。證明題年均配分從 106–110 的 29.2 分升到 111–115 的 47.0 分；112、114、115 三年都在 60 分以上。</p></li>
+</ul>
+<p>最重要的三個結論：</p>
+<ol start="1">
+<li><p>微積分靠計算拿分。單變數積分一個單元就占 28.1%，8 個必考考點合占 40.7%。</p></li>
+<li><p>線代要把標準定理練到能完整寫出證明，不能只會算。</p></li>
+<li><p>考古題重複率高：本站比對出 21 組重複題，其中 4 組題式完全相同，十年的題目至少做兩遍。</p></li>
+</ol>
+<h2>微積分</h2>
+<p>括號內是「出現年數／主考點配分合計」（10 年、總分 1000）。</p>
+<h3>第一層：必考（8 個考點，合計 407 分）</h3>
+<ul>
+<li><p><a href="calc.html#calc.int.improper">瑕積分的收斂與計算</a>（8／71）、<a href="calc.html#calc.int.parts">分部積分與遞迴式</a>（8／39）、<a href="calc.html#calc.int.substitution">基本、三角與根式代換積分</a>（5／49）：每種代換和分部積分的選法都要熟到不用想。瑕積分一律先寫成極限（例如 $\lim_{b\to\infty}\int_a^b$）再算。</p></li>
+<li><p><a href="calc.html#calc.diff.fundamental">微積分基本定理與積分求導</a>（8／65）：對 $\int_{a}^{g(x)}h(t)\,dt$ 寫出鏈鎖律，並能一路求到二階導數。</p></li>
+<li><p><a href="calc.html#calc.geom.volume">截面與多重積分求體積</a>（6／66）：先畫區域、寫出積分限，再算；橢球與球體積要能從頭證出公式。</p></li>
+<li><p><a href="calc.html#calc.series.power">冪級數的收斂半徑、區間與端點</a>（6／38）：用比值法求半徑後，兩個端點分開檢驗，並寫出所用的判別法名稱。</p></li>
+<li><p><a href="calc.html#calc.limit.function">不定型極限</a>（5／40）、<a href="calc.html#calc.limit.riemann">黎曼和與定積分</a>（5／39）：黎曼和要寫出 $\Delta x$、取樣點與對應的定積分。</p></li>
+</ul>
+<h3>第二層：常考（10 個，合計 327 分）</h3>
+<p><a href="calc.html#calc.ode.linear">一階線性微分方程</a>（4／46）、<a href="calc.html#calc.geom.arc">弧長</a>（3／44）、<a href="calc.html#calc.series.binomial">廣義二項級數</a>（3／43）、<a href="calc.html#calc.multi.extrema">二變數極值與鞍點</a>（3／39）、<a href="calc.html#calc.geom.change">二重積分換元與 Jacobian</a>（3／36）、<a href="calc.html#calc.multi.tangent">切平面與交線切線</a>（3／34）、<a href="calc.html#calc.geom.double">交換積分次序</a>（3／24）、<a href="calc.html#calc.geom.polararea">極座標面積</a>（3／22）、<a href="calc.html#calc.diff.definition">導數定義與可微性</a>（3／21）、<a href="calc.html#calc.int.simplify">有理式化簡與分段積分</a>（4／18）。每個考點獨立做完歷屆題，積分因子、Jacobian、二階偏導判別式 $f_{xx}f_{yy}-f_{xy}^2$ 要能默寫。</p>
+<h3>第三層：較少（15 個，合計 266 分）</h3>
+<p>年數少但不能跳的：<a href="calc.html#calc.multi.laplace">Laplace 方程的極座標形式</a>（2／24，兩次題式相同）、<a href="calc.html#calc.ode.nonlinear">可分離與伯努利型方程</a>（2／30）、<a href="calc.html#calc.series.convergence">積分判別法</a>（2／20，要先敘述定理）、<a href="calc.html#calc.limit.definition">極限的精確定義</a>（能寫出完整的 $\varepsilon$–$\delta$ 與 $\varepsilon$–$N$ 定義）。其餘看概念卡即可。</p>
+<h3>常見失分點</h3>
+<ul>
+<li><p>瑕積分沒寫成極限，或沒判斷收斂就直接代值。</p></li>
+<li><p>冪級數漏檢端點；換元忘了 Jacobian 的絕對值。</p></li>
+<li><p>套積分判別法前沒有驗證連續、正、遞減。</p></li>
+</ul>
+<h2>線性代數</h2>
+<p>括號內是「出現年數／主考點配分合計」。線代的證明分散在各層，第三層 310 分裡有 201 分是證明題。</p>
+<h3>第一層：必考（4 個考點，合計 210 分）</h3>
+<p><a href="la.html#la.orth.ls">最小平方法</a>（5／66）、<a href="la.html#la.orth.proj">正交投影與投影矩陣</a>（5／59）、<a href="la.html#la.orth.gs">Gram–Schmidt</a>（5／46）、<a href="la.html#la.eig.compute">特徵多項式、特徵值與特徵空間</a>（5／39）。練到投影矩陣能由平面的法向量直接求出，並驗算 $P^2=P$、$P^T=P$；能寫出正規方程 $A^TA\hat{x}=A^Tb$，並證明最小平方解、投影與正規方程三者等價。</p>
+<h3>第二層：常考（12 個，合計 480 分，配分最多的一層）</h3>
+<ul>
+<li><p>計算：<a href="la.html#la.lt.matrix">矩陣表示與換基</a>（4／66）、<a href="la.html#la.sys.lu">LU／PLU／UL 分解</a>（4／62）、<a href="la.html#la.eig.jordan">Jordan 標準形</a>（4／46）、<a href="la.html#la.eig.power">矩陣冪次與遞迴</a>（3／40）、<a href="la.html#la.space.nullspace">零空間</a>（3／38）、<a href="la.html#la.eig.diag">構造對角化矩陣</a>（4／32）、<a href="la.html#la.sys.det">行列式</a>（4／27）。Jordan 要給出 $P$ 並驗證 $AP=PJ$。</p></li>
+<li><p>證明：<a href="la.html#la.space.rank">秩–零度</a>（4／47）、<a href="la.html#la.space.productrank">乘積的秩</a>（3／46）、<a href="la.html#la.eig.criteria">可對角化判定</a>（3／32）、<a href="la.html#la.space.subspaces">基本子空間</a>（4／30）、<a href="la.html#la.space.indep">線性獨立</a>（3／14）。要能照抄滿分地證出秩–零度定理，不引用維度公式；$\operatorname{rank}(AB)\le\min\{\operatorname{rank}A,\operatorname{rank}B\}$ 兩個不等號都要證。</p></li>
+</ul>
+<h3>第三層：較少（14 個，合計 310 分）</h3>
+<p>以下都是課本標準定理，背熟證明架構：<a href="la.html#la.eig.distinct">相異特徵值的特徵向量獨立</a>（2／29，兩次題式相同）、<a href="la.html#la.eig.props">$AB$ 與 $BA$ 的特徵多項式</a>（2／39，含奇異情形）、<a href="la.html#la.space.ata">$A^TA$ 的零空間與秩</a>（2／34）、<a href="la.html#la.orth.spectral">譜定理</a>（2／30）、<a href="la.html#la.orth.posdef">正定矩陣</a>（2／31）、<a href="la.html#la.orth.induced">誘導矩陣範數</a>（2／26）。</p>
+<h3>常見失分點</h3>
+<ul>
+<li><p>沒交代數域，或引用定理沒寫條件。</p></li>
+<li><p>若且唯若只證一個方向；「一對一」只證了零映到零。</p></li>
+<li><p>$A^n=PD^nP^{-1}$ 沒有乘開化簡。</p></li>
+</ul>
+<h2>重複出現的題目</h2>
+<p>表中「106-7」指 106 學年第 7 題。「題式相同」是所求與題目數據完全一樣，敘述可能略有出入；「方法相同常數不同」是題型與解法一樣，只換數字或函數。</p>
+<h3>微積分</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">題型</th><th scope="col">出現年度與題號</th><th scope="col">相同程度</th></tr></thead><tbody><tr><td>證明 Laplace 方程的極座標形式</td><td>106-7、113-6</td><td>題式相同</td></tr><tr><td>求冪級數的收斂區間</td><td>107-4、114-6</td><td>題式相同</td></tr><tr><td>以微積分證明橢圓面積公式</td><td>106-3(a)、114-8(a)</td><td>題式相同</td></tr><tr><td>以微積分證明橢球／球體積公式</td><td>106-3(b)、114-8(b)</td><td>方法相同常數不同（114 改成球）</td></tr><tr><td>二次式乘 $e^{-x}$ 的瑕積分</td><td>106-5(a)、113-3(a)</td><td>方法相同常數不同</td></tr><tr><td>平方根分母的有限和極限（黎曼和）</td><td>113-1(b)、115-1(b)</td><td>方法相同常數不同</td></tr><tr><td>指數和開 $n$ 次方根的極限</td><td>109-1(1)、115-1(a)</td><td>方法相同常數不同</td></tr><tr><td>三項函數（含變上限積分）求一、二階導數</td><td>107-1、114-4、115-3</td><td>方法相同常數不同（函數換了，結構一樣）</td></tr><tr><td>二次式倒數在全實軸的瑕積分</td><td>107-3(b)、110-5(b)</td><td>方法相同常數不同</td></tr><tr><td>$y&#x27;+ky=e^{mx}$、$y(0)=1$ 的初值問題</td><td>106-6、113-5</td><td>方法相同常數不同</td></tr><tr><td>指數型曲面的切平面</td><td>106-2(b)、114-7</td><td>方法相同常數不同</td></tr><tr><td>敘述積分判別法並判斷級數斂散</td><td>110-6、112-6</td><td>方法相同常數不同（級數不同）</td></tr><tr><td>雙曲線圍成區域的二重積分換元</td><td>110-9、112-10</td><td>方法相同常數不同（區域與被積函數不同）</td></tr><tr><td>$(1+x)^\alpha$ 在 $0$ 的泰勒級數</td><td>108-6、113-4</td><td>方法相同常數不同（113 沒問收斂區間）</td></tr></tbody></table></div>
+<h3>線性代數</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">題型</th><th scope="col">出現年度與題號</th><th scope="col">相同程度</th></tr></thead><tbody><tr><td>證明相異特徵值的特徵向量線性獨立</td><td>110-1、112-5</td><td>題式相同（112 寫出符號）</td></tr><tr><td>投影到 $\mathbb{R}^3$ 中平面的投影矩陣</td><td>106-3、109-4、111-3</td><td>方法相同常數不同</td></tr><tr><td>依參數討論三元方程組的解</td><td>106-1、110-2</td><td>方法相同常數不同</td></tr><tr><td>解 $Ax=b$ 並求 $\det A$</td><td>107-2、111-1</td><td>方法相同常數不同（107 為四階、111 為三階）</td></tr><tr><td>特徵多項式、特徵向量與對角化 $C^{-1}AC=D$</td><td>107-3、108-5</td><td>方法相同常數不同（107 為四階、108 為三階）</td></tr><tr><td>線性變換的標準矩陣與對有序基底的矩陣</td><td>107-5、111-2</td><td>方法相同常數不同</td></tr><tr><td>四筆資料的最小平方直線</td><td>108-6、111-4</td><td>方法相同常數不同</td></tr></tbody></table></div>
+<p>共 21 組（微積分 14、線代 7），其中題式相同 4 組。另有幾組論證相通、但題目不同，不列入表：107-6 與 112-6（$A^TA$）、110-3 與 114-1(a)（乘積的秩）、109-3 與 114-3（$AB$ 與 $BA$）。</p>
+<h2>八週準備安排</h2>
+<p>兩科每週並行。每週先讀概念卡，再限時做練習題，做完對照詳解補齊步驟。題號格式同上表。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">週</th><th scope="col">科目</th><th scope="col">主題</th><th scope="col">對應考點</th><th scope="col">練習題</th></tr></thead><tbody><tr><td>1</td><td>微積分</td><td>極限</td><td><a href="calc.html#calc.limit.function">不定型極限</a>、<a href="calc.html#calc.limit.riemann">黎曼和</a>、<a href="calc.html#calc.limit.sequence">數列極限</a>、<a href="calc.html#calc.limit.continuity">連續性</a>、<a href="calc.html#calc.limit.definition">精確定義</a></td><td>107-2(b)、110-3、110-4、111-2、113-1、114-1(a)(c)、114-2、115-1、109-1(1)、106-1(a)、112-4</td></tr><tr><td>1</td><td>線代</td><td>方程組與行列式</td><td><a href="la.html#la.sys.elim">高斯消去</a>、<a href="la.html#la.sys.det">行列式</a>、<a href="la.html#la.sys.param">含參數方程組</a>、<a href="la.html#la.sys.matmul">直行觀點</a></td><td>107-2、111-1、108-2(b)、114-4(a)、106-1、110-2、113-1</td></tr><tr><td>2</td><td>微積分</td><td>導數與積分求導</td><td><a href="calc.html#calc.diff.definition">導數定義</a>、<a href="calc.html#calc.diff.fundamental">基本定理</a>、<a href="calc.html#calc.diff.inverse">反函數求導</a>、<a href="calc.html#calc.diff.mvt">均值定理</a>、<a href="calc.html#calc.diff.invtrig">反三角</a></td><td>106-1(b)、108-3、114-1(b)、107-1、108-1、109-1(3)、110-2、112-2、114-4、115-3、111-1、110-1、112-1</td></tr><tr><td>2</td><td>線代</td><td>分解、零空間與定義</td><td><a href="la.html#la.sys.lu">LU 分解</a>、<a href="la.html#la.space.nullspace">零空間</a>、<a href="la.html#la.space.concept">向量空間</a>、<a href="la.html#la.lt.mapping">線性變換定義</a></td><td>108-2(a)、113-5、115-1、106-6、108-1、108-4、114-4(b)、107-1</td></tr><tr><td>3</td><td>微積分</td><td>積分技巧</td><td><a href="calc.html#calc.int.substitution">代換積分</a>、<a href="calc.html#calc.int.parts">分部積分</a>、<a href="calc.html#calc.int.simplify">有理式化簡</a></td><td>108-2、111-3、112-3、112-5(a)、113-3(b)、114-3、107-3(a)、110-5(a)、106-5(b)、115-2(b)</td></tr><tr><td>3</td><td>線代</td><td>秩與子空間的證明</td><td><a href="la.html#la.space.rank">秩–零度</a>、<a href="la.html#la.space.subspaces">基本子空間</a>、<a href="la.html#la.space.productrank">乘積的秩</a>、<a href="la.html#la.space.indep">線性獨立</a>、<a href="la.html#la.space.ata">$A^TA$</a></td><td>112-4、107-6、112-2(a)、115-3、106-4、108-3、111-6、110-3、114-1、114-5(a)、112-6</td></tr><tr><td>4</td><td>微積分</td><td>瑕積分與級數斂散</td><td><a href="calc.html#calc.int.improper">瑕積分</a>、<a href="calc.html#calc.series.convergence">積分判別法</a>、<a href="calc.html#calc.series.power">冪級數</a></td><td>106-5(a)、107-3(b)、109-1(2)、110-5(b)、111-4、112-5(b)、113-3(a)、115-2(a)、110-6、112-6、106-4、107-4、114-6</td></tr><tr><td>4</td><td>線代</td><td>線性變換與特徵值</td><td><a href="la.html#la.lt.matrix">矩陣表示</a>、<a href="la.html#la.lt.geometric">幾何變換</a>、<a href="la.html#la.eig.compute">特徵值計算</a></td><td>107-5、109-5、111-2、112-3、106-2、107-3(a)(b)、108-5(a)(b)、110-5(a)、112-1(b)</td></tr><tr><td>5</td><td>微積分</td><td>泰勒級數與微分方程</td><td><a href="calc.html#calc.series.taylor">泰勒級數</a>、<a href="calc.html#calc.series.binomial">二項級數</a>、<a href="calc.html#calc.ode.linear">一階線性</a>、<a href="calc.html#calc.ode.nonlinear">可分離與伯努利</a></td><td>107-2(a)、111-8、108-6、109-3、113-4、106-6、111-7、113-5、115-4、108-7、109-2</td></tr><tr><td>5</td><td>線代</td><td>對角化</td><td><a href="la.html#la.eig.diag">構造對角化</a>、<a href="la.html#la.eig.criteria">可對角化判定</a>、<a href="la.html#la.eig.distinct">相異特徵值</a>、<a href="la.html#la.eig.power">矩陣冪次</a></td><td>107-3(c)、108-5(c)、106-5、112-1(a)、111-5(a)(b)(c)、110-1、112-5、114-2(b)、115-5</td></tr><tr><td>6</td><td>微積分</td><td>多變數微分與單變數應用</td><td><a href="calc.html#calc.multi.partial">偏導數</a>、<a href="calc.html#calc.multi.tangent">切平面</a>、<a href="calc.html#calc.multi.extrema">極值與鞍點</a>、<a href="calc.html#calc.multi.laplace">Laplace</a>、<a href="calc.html#calc.diff.graph">曲線描繪</a>、<a href="calc.html#calc.diff.rates">相關變化率</a>、<a href="calc.html#calc.diff.tangent">切線</a></td><td>108-4、113-2、106-2、109-4、114-7、109-5、111-5、115-7、106-7、113-6、108-5、114-5、107-7、113-7</td></tr><tr><td>6</td><td>線代</td><td>Jordan 與特徵值證明</td><td><a href="la.html#la.eig.jordan">Jordan 標準形</a>、<a href="la.html#la.eig.props">$AB$ 與 $BA$</a>、<a href="la.html#la.eig.shift">移位矩陣</a></td><td>109-2、110-5(b)(c)、111-5(d)(e)(f)、113-6、109-3、114-3、109-1、114-2(a)</td></tr><tr><td>7</td><td>微積分</td><td>積分應用與重積分</td><td><a href="calc.html#calc.geom.area">面積</a>、<a href="calc.html#calc.geom.polararea">極座標面積</a>、<a href="calc.html#calc.geom.arc">弧長</a>、<a href="calc.html#calc.geom.double">交換次序</a>、<a href="calc.html#calc.geom.change">換元</a>、<a href="calc.html#calc.geom.volume">體積</a></td><td>106-3、114-8、107-5、110-7、112-7、112-8、115-5、107-6、109-6、111-6、110-9、112-10、115-6、108-8、110-8、112-9</td></tr><tr><td>7</td><td>線代</td><td>正交與最小平方</td><td><a href="la.html#la.orth.gs">Gram–Schmidt</a>、<a href="la.html#la.orth.proj">投影</a>、<a href="la.html#la.orth.ls">最小平方</a></td><td>107-4、109-6(a)(b)、110-6、112-2(b)、114-5(b)、106-3、109-4、111-3、108-6、111-4、113-3、115-4</td></tr><tr><td>8</td><td>微積分</td><td>整卷模擬</td><td>重複題表全部重做</td><td>113、114、115 整卷限時作答</td></tr><tr><td>8</td><td>線代</td><td>內積、譜定理、範數與整卷模擬</td><td><a href="la.html#la.orth.posdef">正定矩陣</a>、<a href="la.html#la.orth.spectral">譜定理</a>、<a href="la.html#la.orth.norm">向量範數</a>、<a href="la.html#la.orth.induced">誘導範數</a></td><td>110-4、113-2、113-4、115-2、108-7、109-6(c)、115-6；113、114、115 整卷限時作答</td></tr></tbody></table></div>
+<h2>考場作答提醒</h2>
+<p>中山閱卷重視完整步驟：解答要完整、不要跳步，不然會被扣分。具體寫法：</p>
+<ol start="1">
+<li><p><strong>先寫定理名稱與條件，逐項驗證後才套用。</strong> 例如積分判別法要寫出 $f$ 在 $[N,\infty)$ 上連續、正、遞減，且 $a_n=f(n)$。</p></li>
+<li><p><strong>開頭交代數域與符號。</strong> 寫明「以下在 $\mathbb{R}$ 中討論」，$e_i$、$\lambda_i$ 這類符號先定義再使用。</p></li>
+<li><p><strong>計算保留中間步驟。</strong> 分部積分寫出 $u$ 與 $dv$；換元寫出新變數、新的積分限與 Jacobian 的絕對值；矩陣寫出每一步列運算，$PD^nP^{-1}$ 要乘開。</p></li>
+<li><p><strong>題目指定的方法照做。</strong> 例如「用導數的定義」「用黎曼和」「用直角座標的二重積分」「用線性獨立的定義」，換方法可能不給分。</p></li>
+<li><p><strong>證明分清方向。</strong> 若且唯若分成 $(\Rightarrow)$、$(\Leftarrow)$ 兩段，寫完逐一核對方向；不要引用要證的結論，例如證秩–零度定理時不能用維度公式。</p></li>
+<li><p><strong>不要偷加條件。</strong> 題目沒說可逆、滿秩，就要處理奇異情形（114-3(b) 的 $P,Q$、115-4 的 $A^TA$）。</p></li>
+<li><p><strong>答案驗算後明確寫出結論。</strong> 特徵向量代回 $Av=\lambda v$，投影矩陣驗 $P^2=P$，Jordan 形驗 $AP=PJ$；冪級數逐一寫出兩端點斂或散，最後寫出收斂區間。</p></li>
+<li><p><strong>判斷說明題先下結論再給理由。</strong> 是否連續、可微、是內積，先回答是或否；否定時給出反例並寫出逐項計算。</p></li>
+</ol></div>
+  </main>
+  <footer class="container footer">
+    <span>中山應數乙組考點站 · 原卷版權屬國立中山大學，本站只連結官方檔案</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script></script>
+</body>
+</html>
